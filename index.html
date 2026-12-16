@@ -1,0 +1,767 @@
+﻿
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#073c29">
+
+<title>Trang điều hành | BCHQS phường Đồ Sơn</title>
+
+<!-- CẤU HÌNH PWA -->
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
+
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Điều hành Đồ Sơn">
+<meta name="mobile-web-app-capable" content="yes">
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    color: white;
+    background: url('background.webp')
+        center center / cover no-repeat fixed;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+}
+
+/* TÊN ĐƠN VỊ */
+
+header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    padding: 12px 10px 5px;
+    background: transparent;
+    text-align: center;
+}
+
+header img {
+    display: none;
+}
+
+header strong {
+    color: #FFE68A;
+    font-size: clamp(18px, 2.5vw, 34px);
+    font-weight: 900;
+    line-height: 1.3;
+    text-shadow:
+        0 3px 3px #342000,
+        0 0 12px #000;
+}
+
+header small {
+    display: none;
+}
+
+/* GIAO DIỆN CHÍNH */
+
+main {
+    width: min(1200px, 94%);
+    margin: 0 auto auto;
+    padding: 35px 0 24px;
+    text-align: center;
+}
+
+/* TIÊU ĐỀ ĐIỀU HÀNH */
+
+main h1 {
+    position: relative;
+    display: table;
+    margin: 15px auto -5px;
+    padding: 12px 65px;
+
+    background: linear-gradient(
+        180deg,
+        #08703c,
+        #00351c
+    );
+
+    border: 3px solid #F9D76B;
+    border-radius: 18px;
+
+    color: #FFF2BD;
+    font-weight: 900;
+    font-size: clamp(25px, 4vw, 48px);
+
+    text-shadow: 0 3px 4px #000;
+
+    box-shadow:
+        0 0 15px #FFD45B99,
+        inset 0 0 10px #0006,
+        0 8px 20px #0005;
+
+    transform: scale(0.7);
+    transform-origin: center center;
+}
+
+/* CÁNH VÀNG HAI BÊN */
+
+main h1::before,
+main h1::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    width: 85px;
+    height: 48px;
+
+    transform: translateY(-50%);
+
+    background: linear-gradient(
+        180deg,
+        #FFF2AE,
+        #E6AC28,
+        #FFE890,
+        #B97B09
+    );
+
+    clip-path: polygon(
+        0 0,
+        100% 0,
+        100% 100%,
+        40% 100%
+    );
+}
+
+main h1::before {
+    right: 100%;
+}
+
+main h1::after {
+    left: 100%;
+    transform: translateY(-50%) scaleX(-1);
+}
+
+/* KHẨU HIỆU */
+
+main > p {
+    display: table;
+    margin: 8px auto 20px;
+    padding: 10px 30px;
+
+    font-size: clamp(15px, 1.8vw, 23px);
+    font-weight: 900;
+    font-style: italic;
+    line-height: 1.6;
+
+    color: #FFF1A0;
+
+    background: radial-gradient(
+        ellipse at center,
+        rgba(0, 35, 20, 0.95) 0%,
+        rgba(0, 35, 20, 0.75) 55%,
+        transparent 100%
+    );
+
+    text-shadow:
+        0 2px 3px #000,
+        0 0 8px #000,
+        0 0 12px #000;
+}
+
+/* HAI Ô CHỨC NĂNG */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+    margin-top: 24px;
+}
+
+.card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+
+    min-height: 0;
+    aspect-ratio: 2.05;
+    padding: 0;
+
+    border: 3px solid #FFDA65;
+    border-radius: 30px;
+    overflow: hidden;
+
+    color: white;
+    text-decoration: none;
+
+    background-position: center;
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    background-color: #14533b;
+
+    box-shadow:
+        0 0 8px #FFD45B,
+        0 0 22px #FFD45B66,
+        0 15px 30px #0006;
+
+    transition: transform .3s, filter .3s;
+}
+
+.card:hover {
+    transform: translateY(-6px) scale(1.02);
+    filter: brightness(1.08);
+}
+
+.card:focus-visible {
+    outline: 4px solid white;
+    outline-offset: 4px;
+}
+
+/* BANNER CHỨC NĂNG */
+
+.appointment {
+    background-image: url('banner-quanly.webp');
+}
+
+.feedback {
+    background-image: url('banner-giaidap.webp');
+}
+
+/* ẨN CHỮ VÌ BANNER ĐÃ CÓ NỘI DUNG */
+
+.card h2,
+.card span,
+.card b {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    padding: 0;
+    margin: 0;
+}
+
+/* NÚT CÀI ĐẶT ỨNG DỤNG */
+
+#installAppBtn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    margin: 28px auto 10px;
+    padding: 14px 30px;
+
+    border: 2px solid #FFE18B;
+    border-radius: 40px;
+
+    background: linear-gradient(
+        180deg,
+        #087342,
+        #00351c
+    );
+
+    color: #FFE68A;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 900;
+    cursor: pointer;
+
+    box-shadow:
+        0 0 15px #FFD45B66,
+        0 5px 15px #0006;
+
+    transition: .3s;
+}
+
+#installAppBtn:hover {
+    transform: translateY(-3px);
+    filter: brightness(1.15);
+}
+
+#installAppBtn[hidden] {
+    display: none !important;
+}
+
+/* HỘP HƯỚNG DẪN CÀI ĐẶT */
+
+#installGuide {
+    width: min(440px, 92vw);
+    max-height: 85vh;
+    overflow: auto;
+    padding: 25px;
+    border: 2px solid #E8C45F;
+    border-radius: 22px;
+    background: #ffffff;
+    color: #173c29;
+    box-shadow: 0 15px 45px #0008;
+}
+
+#installGuide::backdrop {
+    background: rgba(0, 20, 10, .75);
+    backdrop-filter: blur(4px);
+}
+
+#installGuide h2 {
+    margin: 0 0 15px;
+    color: #075532;
+    text-align: center;
+    font-size: 21px;
+}
+
+#installGuideText {
+    font-size: 15px;
+    line-height: 1.8;
+    white-space: pre-line;
+    text-align: left;
+}
+
+#closeInstallGuide {
+    display: block;
+    width: 100%;
+    margin-top: 20px;
+    padding: 12px;
+    border: none;
+    border-radius: 12px;
+    background: #075532;
+    color: #FFE68A;
+    font: inherit;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+/* CHÂN TRANG */
+
+footer {
+    text-align: center;
+    padding: 18px;
+    background: transparent;
+    color: #FFF1B5;
+    font-size: 13px;
+    font-weight: bold;
+    text-shadow: 0 2px 5px #000;
+}
+
+/* TỐI ƯU TRÊN ĐIỆN THOẠI */
+
+@media(max-width: 600px) {
+
+    body {
+        background-attachment: scroll;
+    }
+
+    header {
+        padding: 12px 10px 5px;
+    }
+
+    header strong {
+        font-size: 18px;
+    }
+
+    main {
+        padding: 20px 0;
+    }
+
+    main h1 {
+        padding: 12px 20px;
+        font-size: 25px;
+    }
+
+    main h1::before,
+    main h1::after {
+        width: 22px;
+        height: 30px;
+    }
+
+    main > p {
+        font-size: 15px;
+        padding: 8px 12px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        margin-top: 22px;
+    }
+
+    .card {
+        min-height: 0;
+        padding: 0;
+        aspect-ratio: 2.05;
+        border-radius: 20px;
+    }
+
+    #installAppBtn {
+        font-size: 14px;
+        padding: 12px 22px;
+        margin-top: 22px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    .card,
+    #installAppBtn {
+        transition: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <img src="logo.png" alt="Logo Ban CHQS">
+
+    <div>
+        <strong>
+            BAN CHỈ HUY QUÂN SỰ PHƯỜNG ĐỒ SƠN
+        </strong>
+
+        <small>
+            HỆ THỐNG QUẢN LÝ VÀ ĐIỀU HÀNH
+        </small>
+    </div>
+
+</header>
+
+<main>
+
+    <h1>TRANG ĐIỀU HÀNH</h1>
+
+    <p>
+        Tiếp nhận, xử lý thông tin – Vì Nhân dân phục vụ
+    </p>
+
+    <section class="cards" aria-label="Chức năng quản lý">
+
+        <!-- QUẢN LÝ LỊCH HẸN -->
+
+        <a class="card appointment" href="quanly.html">
+
+            <h2>QUẢN LÝ LỊCH HẸN</h2>
+
+            <span>
+                Tiếp nhận, xác nhận và xử lý lịch hẹn gặp
+            </span>
+
+            <b>Truy cập chức năng ›</b>
+
+        </a>
+
+        <!-- GIẢI ĐÁP GÓP Ý -->
+
+        <a class="card feedback" href="giaidap.html">
+
+            <h2>GIẢI ĐÁP GÓP Ý ONLINE</h2>
+
+            <span>
+                Tiếp nhận, xử lý và trả lời ý kiến Nhân dân
+            </span>
+
+            <b>Truy cập chức năng ›</b>
+
+        </a>
+
+    </section>
+
+    <!-- NÚT CÀI ĐẶT PWA -->
+
+    <button id="installAppBtn" type="button">
+        📲 CÀI ĐẶT ỨNG DỤNG
+    </button>
+
+</main>
+
+<footer></footer>
+
+<!-- HỘP HƯỚNG DẪN CÀI ĐẶT -->
+
+<dialog id="installGuide" aria-labelledby="installGuideTitle">
+
+    <h2 id="installGuideTitle">
+        CÀI ĐẶT ỨNG DỤNG
+    </h2>
+
+    <div id="installGuideText"></div>
+
+    <button id="closeInstallGuide" type="button">
+        ĐÃ HIỂU
+    </button>
+
+</dialog>
+
+<script>
+
+/* =====================================
+   ĐĂNG KÝ SERVICE WORKER
+===================================== */
+
+if ("serviceWorker" in navigator) {
+
+    window.addEventListener("load", function () {
+
+        navigator.serviceWorker.register("./sw.js")
+
+        .then(function (registration) {
+
+            console.log(
+                "PWA đã được kích hoạt:",
+                registration.scope
+            );
+
+        })
+
+        .catch(function (error) {
+
+            console.error("Lỗi PWA:", error);
+
+        });
+
+    });
+
+}
+
+/* =====================================
+   CÀI ĐẶT ỨNG DỤNG
+===================================== */
+
+let deferredPrompt = null;
+let installedThisSession = false;
+
+const installBtn =
+    document.getElementById("installAppBtn");
+
+const installGuide =
+    document.getElementById("installGuide");
+
+const installGuideText =
+    document.getElementById("installGuideText");
+
+const displayMode =
+    window.matchMedia("(display-mode: standalone)");
+
+/* NHẬN DIỆN THIẾT BỊ */
+
+const isIOS =
+    /iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+    (
+        navigator.platform === "MacIntel" &&
+        navigator.maxTouchPoints > 1
+    );
+
+const isAndroid =
+    /Android/i.test(navigator.userAgent);
+
+/* KIỂM TRA CHẾ ĐỘ ĐÃ CÀI ĐẶT */
+
+function isInstalled() {
+
+    return installedThisSession ||
+        displayMode.matches ||
+        navigator.standalone === true;
+
+}
+
+/* HIỂN THỊ HOẶC ẨN NÚT */
+
+function updateInstallButton() {
+
+    installBtn.hidden = isInstalled();
+
+}
+
+updateInstallButton();
+
+/* NHẬN SỰ KIỆN CÀI ĐẶT */
+
+window.addEventListener(
+    "beforeinstallprompt",
+    function (event) {
+
+        event.preventDefault();
+
+        deferredPrompt = event;
+
+        updateInstallButton();
+
+    }
+);
+
+/* HIỂN THỊ HƯỚNG DẪN */
+
+function showInstallGuide(message) {
+
+    installGuideText.textContent = message;
+
+    if (typeof installGuide.showModal === "function") {
+
+        if (!installGuide.open) {
+            installGuide.showModal();
+        }
+
+    } else {
+
+        alert(message);
+
+    }
+
+}
+
+/* ĐÓNG HƯỚNG DẪN */
+
+document.getElementById("closeInstallGuide")
+    .addEventListener("click", function () {
+
+        installGuide.close();
+
+    });
+
+/* HƯỚNG DẪN THEO THIẾT BỊ */
+
+function showDeviceGuide() {
+
+    if (isIOS) {
+
+        showInstallGuide(
+            "CÀI ĐẶT TRÊN IPHONE / IPAD\n\n" +
+            "Bước 1: Mở trang web bằng Safari.\n\n" +
+            "Bước 2: Nhấn biểu tượng Chia sẻ " +
+            "(hình vuông có mũi tên hướng lên).\n\n" +
+            "Bước 3: Chọn Thêm vào màn hình chính.\n\n" +
+            "Bước 4: Bật Mở dưới dạng ứng dụng web " +
+            "nếu có tùy chọn này, sau đó nhấn Thêm."
+        );
+
+        return;
+
+    }
+
+    if (isAndroid) {
+
+        showInstallGuide(
+            "CÀI ĐẶT TRÊN ANDROID\n\n" +
+            "Bước 1: Mở trang web bằng Google Chrome.\n\n" +
+            "Bước 2: Nhấn dấu ba chấm ở góc trình duyệt.\n\n" +
+            "Bước 3: Chọn Cài đặt ứng dụng hoặc " +
+            "Thêm vào màn hình chính.\n\n" +
+            "Bước 4: Xác nhận cài đặt."
+        );
+
+        return;
+
+    }
+
+    showInstallGuide(
+        "CÀI ĐẶT TRÊN MÁY TÍNH\n\n" +
+        "Bước 1: Mở trang web bằng Chrome hoặc Edge.\n\n" +
+        "Bước 2: Nhấn biểu tượng cài đặt trên " +
+        "thanh địa chỉ nếu có.\n\n" +
+        "Bước 3: Hoặc mở menu trình duyệt và tìm " +
+        "mục cài đặt trang web dưới dạng ứng dụng.\n\n" +
+        "Bước 4: Xác nhận cài đặt."
+    );
+
+}
+
+/* XỬ LÝ KHI NHẤN NÚT CÀI ĐẶT */
+
+installBtn.addEventListener(
+    "click",
+    async function () {
+
+        if (isInstalled()) {
+
+            installBtn.hidden = true;
+
+            return;
+
+        }
+
+        if (deferredPrompt) {
+
+            const promptEvent = deferredPrompt;
+
+            deferredPrompt = null;
+
+            installBtn.disabled = true;
+
+            try {
+
+                await promptEvent.prompt();
+
+                const result =
+                    await promptEvent.userChoice;
+
+                console.log(
+                    "Kết quả cài đặt:",
+                    result.outcome
+                );
+
+                updateInstallButton();
+
+            } catch (error) {
+
+                showDeviceGuide();
+
+            } finally {
+
+                installBtn.disabled = false;
+
+            }
+
+            return;
+
+        }
+
+        showDeviceGuide();
+
+    }
+);
+
+/* CÀI ĐẶT THÀNH CÔNG */
+
+window.addEventListener(
+    "appinstalled",
+    function () {
+
+        deferredPrompt = null;
+
+        installedThisSession = true;
+
+        installBtn.hidden = true;
+
+        if (installGuide.open) {
+            installGuide.close();
+        }
+
+        console.log("Đã cài đặt ứng dụng.");
+
+    }
+);
+
+/* THEO DÕI CHẾ ĐỘ HIỂN THỊ */
+
+if (displayMode.addEventListener) {
+
+    displayMode.addEventListener(
+        "change",
+        updateInstallButton
+    );
+
+} else if (displayMode.addListener) {
+
+    displayMode.addListener(
+        updateInstallButton
+    );
+
+}
+
+</script>
+
+</body>
+</html>
